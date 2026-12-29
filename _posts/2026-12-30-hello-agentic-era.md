@@ -5,8 +5,11 @@ subtitle: "Spinning up a new home on GitHub Pages to write about software engine
 date: 2026-12-30 01:10:00 +0800
 categories: [Agentic Engineering]
 tags: [ai, agentic-engineering, software-engineering, hard-stuffs, robotics]
+image: /assets/images/posts/hello-agentic-era.svg
 excerpt: "I built this new GitHub Pages site to document my AI and Agentic Engineering journey—covering software engineering in the Agentic Era, hard stuffs, and robotics from time to time."
 ---
+
+{% include figure.html src="/assets/images/posts/hello-agentic-era.svg" alt="Schematic banner connecting Agentic Engineering, Hard Stuffs, and Robotics around a central workbench" caption="The three pillars of this workbench: Agentic Engineering, Hard Stuffs, and Robotics." %}
 
 Every meaningful shift in how we build software deserves a workbench and a notebook. Today, I'm spinning up this new GitHub Pages site to serve as both—a public engineering log for my **AI and Agentic Engineering journey**.
 

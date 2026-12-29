@@ -43,11 +43,28 @@ title: "Your Post Title"
 date: 2026-12-30 09:00:00 +0800
 categories: [Agentic Engineering]
 tags: [ai, agents, software-engineering]
+image: /assets/images/posts/your-cover.png
 excerpt: "A crisp one-line summary shown in post cards and search."
 ---
 
 Your content here...
 ```
+
+## Adding Images to Posts
+
+1. Place your image (`.png`, `.jpg`, `.webp`, or `.svg`) in `assets/images/posts/`.
+2. Reference it in your post using either:
+
+   **Standard Markdown** (quickest):
+   ```markdown
+   ![Alt text describing the image]({{ '/assets/images/posts/my-image.png' | relative_url }})
+   ```
+
+   **Captioned figure include** (adds a styled `<figure>` + `<figcaption>`):
+   ```liquid
+   {% include figure.html src="/assets/images/posts/my-image.png" alt="Alt text" caption="Optional caption below the image." %}
+   ```
+3. *(Optional)* Add `image: /assets/images/posts/my-image.png` in the post's front matter so `jekyll-seo-tag` uses it for Open Graph / social link previews.
 
 ## Running Locally
 
