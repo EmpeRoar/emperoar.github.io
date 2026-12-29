@@ -50,7 +50,7 @@
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6e7e99">
     <circle cx="56" cy="58" r="5" fill="#38bdf8"/>
     <text x="72" y="63" fill="#9aa8c2">EMPEROAR.GITHUB.IO // ENTRY 001</text>
-    <text x="1144" y="63" text-anchor="end">SYSTEMS &middot; AGENTS &middot; ROBOTICS</text>
+    <text x="1144" y="63" text-anchor="end">SYSTEMS &#183; AGENTS &#183; ROBOTICS</text>
   </g>
   <line x1="48" y1="82" x2="1152" y2="82" stroke="#1f2b42" stroke-width="1"/>
 
@@ -166,6 +166,6 @@
   <!-- Bottom caption line -->
   <line x1="48" y1="556" x2="1152" y2="556" stroke="#1f2b42" stroke-width="1"/>
   <text x="600" y="584" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6e7e99">
-    BUILDING IN THE AGENTIC ERA &mdash; FIELD NOTES FROM THE WORKBENCH
+    BUILDING IN THE AGENTIC ERA &#8212; FIELD NOTES FROM THE WORKBENCH
   </text>
 </svg>
