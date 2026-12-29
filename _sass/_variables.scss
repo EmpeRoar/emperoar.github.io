@@ -1,0 +1,86 @@
+// Color tokens & typography variables (CSS custom properties for instant theme switching)
+:root,
+[data-theme="dark"] {
+  --bg: #0b0f17;
+  --bg-elevated: #111827;
+  --bg-card: #131c2e;
+  --bg-card-hover: #182338;
+  --bg-code: #0d1320;
+  --border: #1f2b42;
+  --border-strong: #2d3e5e;
+
+  --text: #e6edf7;
+  --text-muted: #9aa8c2;
+  --text-subtle: #6e7e99;
+
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.35);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --header-bg: rgba(11, 15, 23, 0.82);
+
+  // Syntax colors (dark)
+  --syn-comment: #6e7e99;
+  --syn-keyword: #c084fc;
+  --syn-string: #4ade80;
+  --syn-number: #fb923c;
+  --syn-func: #38bdf8;
+  --syn-type: #facc15;
+  --syn-operator: #94a3b8;
+  --syn-deleted: #f87171;
+  --syn-inserted: #4ade80;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-code: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+
+  --accent: #0284c7;
+  --accent-2: #4f46e5;
+  --accent-soft: rgba(2, 132, 199, 0.08);
+  --accent-border: rgba(2, 132, 199, 0.3);
+
+  --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+  --header-bg: rgba(248, 250, 252, 0.86);
+
+  // Syntax colors (light)
+  --syn-comment: #64748b;
+  --syn-keyword: #7c3aed;
+  --syn-string: #15803d;
+  --syn-number: #c2410c;
+  --syn-func: #0369a1;
+  --syn-type: #b45309;
+  --syn-operator: #475569;
+  --syn-deleted: #dc2626;
+  --syn-inserted: #16a34a;
+}
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --max-width: 1120px;
+  --narrow-width: 780px;
+  --header-height: 68px;
+}

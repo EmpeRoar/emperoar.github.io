@@ -1,0 +1,12 @@
+// Rouge syntax highlighting mapped to theme CSS variables
+.highlight {
+  .c, .c1, .cm, .cs, .cp { color: var(--syn-comment); font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt { color: var(--syn-keyword); font-weight: 500; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr { color: var(--syn-string); }
+  .m, .mf, .mh, .mi, .mo, .il { color: var(--syn-number); }
+  .nf, .fm, .nb, .bp { color: var(--syn-func); }
+  .nc, .nn, .no, .nt { color: var(--syn-type); }
+  .o, .ow, .p { color: var(--syn-operator); }
+  .gd { color: var(--syn-deleted); }
+  .gi { color: var(--syn-inserted); }
+}

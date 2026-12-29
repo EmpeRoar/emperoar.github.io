@@ -1,0 +1,41 @@
+---
+layout: page
+title: "Topics"
+description: "Browse entries grouped by tag across Agentic Engineering, hard stuffs, and robotics."
+permalink: /topics/
+wide: true
+raw_content: true
+---
+
+{% if site.tags.size > 0 %}
+  {% assign sorted_tags = site.tags | sort %}
+  <div class="topic-chips">
+    {% for tag in sorted_tags %}
+      {% assign tag_name = tag[0] %}
+      {% assign tag_posts = tag[1] %}
+      <a class="topic-chip" href="#{{ tag_name | slugify }}">
+        #{{ tag_name }} <span>{{ tag_posts.size }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% for tag in sorted_tags %}
+    {% assign tag_name = tag[0] %}
+    {% assign tag_posts = tag[1] %}
+    <section class="topic-section" id="{{ tag_name | slugify }}">
+      <h2 class="topic-heading">#{{ tag_name }}</h2>
+      <ul class="topic-post-list">
+        {% for post in tag_posts %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">
+    <p>Topics will appear here as entries are tagged and published.</p>
+  </div>
+{% endif %}

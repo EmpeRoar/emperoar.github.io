@@ -1,0 +1,92 @@
+---
+layout: default
+---
+
+{% assign words = page.content | strip_html | number_of_words %}
+{% assign reading_time = words | divided_by: 200 %}
+{% if reading_time < 1 %}{% assign reading_time = 1 %}{% endif %}
+
+<article class="post-article">
+  <header class="post-header">
+    <div class="container container-narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        {% if page.categories.size > 0 %}
+        <span aria-hidden="true">/</span>
+        <span>{{ page.categories | first }}</span>
+        {% endif %}
+      </nav>
+
+      <h1 class="post-title">{{ page.title }}</h1>
+
+      {% if page.subtitle %}
+      <p class="post-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+
+      <div class="post-meta">
+        <span>By <strong>{{ page.author | default: site.author.name }}</strong></span>
+        <span class="meta-dot" aria-hidden="true">&middot;</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
+        <span class="meta-dot" aria-hidden="true">&middot;</span>
+        <span>{{ reading_time }} min read</span>
+      </div>
+
+      {% if page.tags.size > 0 %}
+      <div class="tag-list post-tags">
+        {% for tag in page.tags %}
+        <a class="tag-pill" href="{{ '/topics/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container post-body-layout">
+    <aside class="post-toc-aside" id="post-toc-aside" hidden>
+      <div class="post-toc-sticky">
+        <p class="toc-title">On this page</p>
+        <nav class="toc-nav" id="post-toc" aria-label="Table of contents"></nav>
+      </div>
+    </aside>
+
+    <div class="post-content prose" id="post-content">
+      {{ content }}
+
+      <section class="author-card" aria-label="About the author">
+        <div class="author-avatar" aria-hidden="true">ER</div>
+        <div class="author-info">
+          <p class="author-name">{{ site.author.name }} <span>@{{ site.author.handle }}</span></p>
+          <p class="author-bio">{{ site.author.bio }}</p>
+          <div class="author-links">
+            {% if site.author.github %}
+            <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            {% endif %}
+            <a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
+          </div>
+        </div>
+      </section>
+
+      {% if page.previous.url or page.next.url %}
+      <nav class="post-pagination" aria-label="Post navigation">
+        {% if page.previous.url %}
+        <a class="pagination-link prev" href="{{ page.previous.url | relative_url }}">
+          <span class="pagination-label">&larr; Previous</span>
+          <span class="pagination-title">{{ page.previous.title }}</span>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if page.next.url %}
+        <a class="pagination-link next" href="{{ page.next.url | relative_url }}">
+          <span class="pagination-label">Next &rarr;</span>
+          <span class="pagination-title">{{ page.next.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,1 +1,65 @@
-# Welcome to my blog
+# EmpeRoar — AI & Agentic Engineering Blog
+
+A Jekyll web app hosted on GitHub Pages at [https://emperoar.github.io](https://emperoar.github.io), chronicling my journey through **AI & Agentic Engineering**, software engineering in the Agentic Era, **hard stuffs**, and **robotics**.
+
+## Features
+
+- **100% GitHub Pages native** — uses only GitHub Pages-supported Jekyll plugins (`jekyll-feed`, `jekyll-seo-tag`, `jekyll-sitemap`) and built-in Sass compilation.
+- **Instant Client-Side Search (`Ctrl+K` / `Cmd+K`)** — backed by a Jekyll-generated `/search.json` index.
+- **Interactive Topic & Tag Filtering** — filter posts dynamically on the home and blog pages without page reloads.
+- **Dark & Light Themes** — respects system preference with a persistent toggle and zero flash of unstyled theme.
+- **Article UX** — automatic reading time, auto-generated Table of Contents with active heading tracking, Rouge syntax highlighting, and one-click code copy buttons.
+- **SEO & Syndication** — RSS/Atom feed (`/feed.xml`), XML sitemap (`/sitemap.xml`), and Open Graph / Twitter Card metadata.
+
+## Structure
+
+```text
+.
+├── _config.yml           # Site metadata, kramdown/rouge & plugin config
+├── _includes/            # Reusable partials (head, header, footer, post-card, search-modal)
+├── _layouts/             # Page templates (default, home, post, page)
+├── _posts/               # Blog entries (YYYY-MM-DD-slug.md)
+├── _sass/                # Modular SCSS styles (variables, base, layout, components, syntax)
+├── assets/
+│   ├── css/main.scss     # Main stylesheet entry point
+│   └── js/main.js        # Search, theme toggle, TOC, filtering, copy-code
+├── index.md              # Landing page
+├── blog.html             # Filterable blog archive
+├── topics.html           # Auto-generated tags & categories index
+├── about.md              # About page
+├── search.json           # Liquid-generated search index
+├── 404.html              # Custom 404 page
+└── Gemfile               # Local development dependencies matching GitHub Pages
+```
+
+## Writing a New Post
+
+Create a new Markdown file inside `_posts/` named `YYYY-MM-DD-your-post-slug.md`:
+
+```markdown
+---
+layout: post
+title: "Your Post Title"
+date: 2026-12-30 09:00:00 +0800
+categories: [Agentic Engineering]
+tags: [ai, agents, software-engineering]
+excerpt: "A crisp one-line summary shown in post cards and search."
+---
+
+Your content here...
+```
+
+## Running Locally
+
+Requires Ruby and Bundler:
+
+```bash
+bundle install
+bundle exec jekyll serve --livereload
+```
+
+Then open [http://localhost:4000](http://localhost:4000).
+
+## Deployment
+
+Push to the `main` branch. GitHub Pages automatically builds and publishes the site to `https://emperoar.github.io`.

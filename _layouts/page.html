@@ -1,0 +1,18 @@
+---
+layout: default
+---
+
+<section class="page-section">
+  <div class="container{% unless page.wide %} container-narrow{% endunless %}">
+    <header class="page-header">
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if page.description %}
+      <p class="page-lead">{{ page.description }}</p>
+      {% endif %}
+    </header>
+
+    <div class="page-content{% unless page.raw_content %} prose{% endunless %}">
+      {{ content }}
+    </div>
+  </div>
+</section>

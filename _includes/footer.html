@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">{{ site.title }} <span class="footer-sep">/</span> {{ site.tagline }}</p>
+      <p class="footer-meta">&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. Built with Jekyll &amp; GitHub Pages.</p>
+    </div>
+    <div class="footer-links">
+      {% if site.author.github %}
+      <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a>
+      <a href="{{ '/topics/' | relative_url }}">Topics</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </div>
+  </div>
+</footer>

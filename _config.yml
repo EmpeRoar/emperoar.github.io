@@ -1,3 +1,65 @@
-theme: jekyll-theme-minimal
-title: Emperoar's Homepage
-description: Bookmark this to keep an eye on my project updates!
+# Site settings
+title: "EmpeRoar"
+tagline: "AI, Agentic Engineering, Hard Stuffs & Robotics"
+description: >-
+  Field notes on AI, Agentic Engineering, software engineering in the Agentic Era,
+  deep technical systems ("hard stuffs"), and robotics.
+url: "https://emperoar.github.io"
+baseurl: ""
+lang: en-US
+
+# Author settings
+author:
+  name: "Julius Bacosa"
+  handle: "EmpeRoar"
+  bio: "Software engineer exploring AI, Agentic Engineering, hard technical problems, and robotics."
+  github: "EmpeRoar"
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+permalink: /blog/:year/:month/:day/:title/
+future: true
+
+# GitHub Pages supported plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Julius Bacosa"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+
+# Sass settings
+sass:
+  sass_dir: _sass
+  style: compressed
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
+  - .bundle/
+  - .sass-cache/
+  - .jekyll-cache/
+  - .jekyll-metadata
+  - node_modules/
