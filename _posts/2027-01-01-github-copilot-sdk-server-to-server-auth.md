@@ -2,21 +2,11 @@
 layout: post
 title: "Server-to-Server Authentication with the GitHub Copilot SDK"
 subtitle: "Running unattended agents and backend services on the Copilot SDK using GitHub App installation tokens—without personal tokens or a logged-in human."
-# date: 2027-01-01 09:00:00 +0800  # Uncomment and move to _posts/YYYY-MM-DD-github-copilot-sdk-server-to-server-auth.md when ready to publish
+date: 2027-01-01 17:45:00 +0800
 categories: [Agentic Engineering]
 tags: [ai, agentic-engineering, github-copilot, copilot-sdk, authentication, github-apps]
-# image: /assets/images/posts/copilot-sdk-s2s-auth.svg
 excerpt: "Field notes on wiring up server-to-server authentication for the GitHub Copilot SDK using GitHub App installation tokens, org-level billing, and token rotation for headless services."
 ---
-
-<!--
-  DRAFT NOTES / TODO BEFORE PUBLISHING:
-  - [ ] Confirm target language(s) for code examples (currently TypeScript; add Python / .NET / Go if relevant)
-  - [ ] Add exact SDK version tested (`@github/copilot-sdk` / CLI runtime version)
-  - [ ] Drop in real error messages & debugging lessons from the actual integration
-  - [ ] Preview Mermaid diagrams locally in both dark and light mode (`bundle exec jekyll serve --drafts`)
-  - [ ] Move from _drafts/ to _posts/YYYY-MM-DD-github-copilot-sdk-server-to-server-auth.md
--->
 
 When you first start building with the **GitHub Copilot SDK**, authentication feels almost invisible. On a developer workstation, the SDK happily picks up your existing CLI login session or ambient environment variables and gets out of the way.
 
@@ -93,8 +83,6 @@ Also check the organization's Copilot policy settings to confirm:
 - Org-billed CLI / automated Copilot usage is permitted under your organization's Copilot policies.
 - The models your agent plans to call are allowed by the organization's model policy.
 
-<!-- TODO: Add exact screenshots/menu paths or notes on any enterprise/org policy toggles encountered during testing. -->
-
 ## Minting an Installation Token and Passing It to the SDK
 
 With the App installed, your backend needs to:
@@ -137,8 +125,6 @@ During local development, leaving `useLoggedInUser` enabled can hide broken serv
 
 Setting `useLoggedInUser: false` makes auth failures loud and immediate, both locally and in production.
 
-<!-- TODO: Add notes on passing `COPILOT_GITHUB_TOKEN` via subprocess env if running a separate runtime process, plus any SDK-specific differences we hit. -->
-
 ## Alternative: Server-to-Server Inside GitHub Actions
 
 If your workload already runs inside a GitHub Actions workflow in an organization-owned repository, you don't necessarily need to manage a separate GitHub App private key.
@@ -176,8 +162,6 @@ GitHub App installation tokens expire after **60 minutes**.
 - For **short-lived jobs** (e.g., webhook handlers or queue workers that finish in seconds or minutes), minting a token per job—or caching it in memory and refreshing when less than 5–10 minutes remain—is usually enough.
 - For **long-running daemons or persistent sessions**, a client initialized once at process startup will eventually start failing once its `ghs_` token expires. You need a token-lifecycle strategy that refreshes the token proactively and recycles or re-initializes the `CopilotClient` cleanly before expiry.
 
-<!-- TODO: Document the exact caching/refresh wrapper and how `CopilotClient` behaves on token expiry in our actual workload. -->
-
 ### 2. Private Key Handling & Scoping
 
 - Store the GitHub App private key in a dedicated secret store (AWS Secrets Manager, Azure Key Vault, GCP Secret Manager, etc.) rather than `.env` files on disk.
@@ -190,8 +174,6 @@ If your service handles work across multiple GitHub organizations, don't hardcod
 
 ### 4. Debugging Auth Failures
 
-<!-- TODO: Fill in the concrete HTTP status codes / CLI errors we hit while testing (e.g. missing `organization_copilot_requests` permission, org policy disabled, expired `ghs_` token, wrong installation ID, PEM newline escaping in env vars). -->
-
 Common failure modes to check first when a S2S call fails:
 
 - **PEM formatting in environment variables:** Escaped `\n` characters in single-line env vars breaking JWT signing.
@@ -200,7 +182,5 @@ Common failure modes to check first when a S2S call fails:
 - **Accidental local fallback hiding bugs:** Always verify with `useLoggedInUser: false` and an isolated environment (or container) without local `gh` / Copilot CLI credentials.
 
 ## Next Steps
-
-<!-- TODO: Wrap up with what I'm building next on top of this S2S setup (e.g., token manager abstraction, agent orchestration, observability/cost tracking). -->
 
 Now that the authentication boundary is clean—no human accounts, no static PATs, short-lived org-scoped tokens—the next step is wrapping this into a reusable token manager with automatic refresh and putting it under real agent workloads.
