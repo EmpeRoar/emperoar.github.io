@@ -5,8 +5,11 @@ subtitle: "How to spin up a 30-day GitHub Enterprise Cloud free trial using your
 date: 2027-01-01 18:15:00 +0800
 categories: [Agentic Engineering]
 tags: [ai, agentic-engineering, github-copilot, copilot-sdk, authentication, github-enterprise, free-trial, github-apps, dotnet, software-factory]
+image: /assets/images/posts/copilot-s2s-enterprise-trial-comic.jpg
 excerpt: "A hands-on guide to using a 30-day GitHub Enterprise Cloud free trial from your personal GitHub account to test your Software Factory's GitHub App S2S authentication flow—including the exact trial boundaries and how to verify end-to-end at $0."
 ---
+
+{% include figure.html src="/assets/images/posts/copilot-s2s-enterprise-trial-comic.jpg" alt="Archie-style two-panel comic strip titled The $0 Enterprise Trial Lab showing a developer minting a ghs_ S2S token on a 30-day free trial and meeting the Copilot Inference velvet rope guarded by a polite robot concierge" caption="Testing S2S auth in the $0 Enterprise Trial Lab: token minting works out of the box, while live Copilot inference waits behind the velvet rope." %}
 
 In the last two posts, we covered [how GitHub Copilot SDK server-to-server (S2S) authentication works]({{ '/blog/2027/01/01/github-copilot-sdk-server-to-server-auth/' | relative_url }}) and [how to wire it into a C# .NET Software Factory running on AWS Bedrock AgentCore Runtime against Azure DevOps repositories]({{ '/blog/2027/01/01/software-factory-copilot-sdk-s2s-dotnet-agentcore/' | relative_url }}).
 
