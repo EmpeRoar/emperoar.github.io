@@ -8,7 +8,7 @@ A Jekyll web app hosted on GitHub Pages at [https://emperoar.github.io](https://
 - **Instant Client-Side Search (`Ctrl+K` / `Cmd+K`)** — backed by a Jekyll-generated `/search.json` index.
 - **Interactive Topic & Tag Filtering** — filter posts dynamically on the home and blog pages without page reloads.
 - **Dark & Light Themes** — respects system preference with a persistent toggle and zero flash of unstyled theme.
-- **Article UX** — automatic reading time, auto-generated Table of Contents with active heading tracking, Rouge syntax highlighting, and one-click code copy buttons.
+- **Article UX** — automatic reading time, auto-generated Table of Contents with active heading tracking, Rouge syntax highlighting, one-click code copy buttons, and theme-aware Mermaid diagrams.
 - **SEO & Syndication** — RSS/Atom feed (`/feed.xml`), XML sitemap (`/sitemap.xml`), and Open Graph / Twitter Card metadata.
 
 ## Structure
@@ -65,6 +65,17 @@ Your content here...
    {% include figure.html src="/assets/images/posts/my-image.png" alt="Alt text" caption="Optional caption below the image." %}
    ```
 3. *(Optional)* Add `image: /assets/images/posts/my-image.png` in the post's front matter so `jekyll-seo-tag` uses it for Open Graph / social link previews.
+
+## Adding Mermaid Diagrams
+
+Use standard fenced `mermaid` code blocks in any post or draft—Mermaid is loaded automatically on pages that contain diagrams and re-renders to match the active dark/light theme:
+
+````markdown
+```mermaid
+flowchart LR
+    A["Client"] --> B["Server"]
+```
+````
 
 ## Running Locally
 

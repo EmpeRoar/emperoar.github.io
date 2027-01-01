@@ -13,6 +13,7 @@
       } catch (e) {
         // Ignore storage restrictions
       }
+      document.dispatchEvent(new CustomEvent("emperoar:theme-change", { detail: { theme: next } }));
     });
   }
 
@@ -263,10 +264,180 @@
     }
   }
 
-  // 6. Copy button for code blocks
+  // 6. Mermaid diagrams (progressive enhancement for ```mermaid blocks)
+  var mermaidEntries = [];
+  var mermaidContainers = document.querySelectorAll(
+    "div.language-mermaid, pre > code.language-mermaid"
+  );
+
+  mermaidContainers.forEach(function (el) {
+    if (el.closest('[data-mermaid-processed="true"]')) return;
+    var target = el.tagName.toLowerCase() === "code" ? el.parentElement : el;
+    if (!target || target.dataset.mermaidProcessed === "true") return;
+
+    var codeEl = el.tagName.toLowerCase() === "code" ? el : el.querySelector("code");
+    var source = (codeEl ? codeEl.textContent : el.textContent || "").trim();
+    if (!source) return;
+
+    target.dataset.mermaidProcessed = "true";
+
+    var wrapper = document.createElement("div");
+    wrapper.className = "mermaid-diagram";
+    wrapper.setAttribute("role", "img");
+    wrapper.setAttribute("aria-label", "Mermaid diagram");
+
+    mermaidEntries.push({
+      source: source,
+      original: target,
+      wrapper: wrapper,
+      mounted: false,
+    });
+  });
+
+  function getMermaidConfig(theme) {
+    var isLight = theme === "light";
+    return {
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+      fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      themeVariables: isLight
+        ? {
+            darkMode: false,
+            background: "#ffffff",
+            primaryColor: "#e0f2fe",
+            primaryTextColor: "#0f172a",
+            primaryBorderColor: "#0284c7",
+            secondaryColor: "#eef2ff",
+            secondaryTextColor: "#0f172a",
+            secondaryBorderColor: "#4f46e5",
+            tertiaryColor: "#f1f5f9",
+            tertiaryTextColor: "#0f172a",
+            tertiaryBorderColor: "#cbd5e1",
+            lineColor: "#475569",
+            textColor: "#0f172a",
+            mainBkg: "#ffffff",
+            nodeBorder: "#0284c7",
+            clusterBkg: "#f8fafc",
+            clusterBorder: "#cbd5e1",
+            actorBkg: "#f1f5f9",
+            actorBorder: "#0284c7",
+            actorTextColor: "#0f172a",
+            actorLineColor: "#94a3b8",
+            signalColor: "#334155",
+            signalTextColor: "#0f172a",
+            labelBoxBkgColor: "#f8fafc",
+            labelBoxBorderColor: "#cbd5e1",
+            labelTextColor: "#0f172a",
+            noteBkgColor: "#e0f2fe",
+            noteBorderColor: "#0284c7",
+            noteTextColor: "#0f172a",
+            edgeLabelBackground: "#ffffff",
+          }
+        : {
+            darkMode: true,
+            background: "#0d1320",
+            primaryColor: "#131c2e",
+            primaryTextColor: "#e6edf7",
+            primaryBorderColor: "#38bdf8",
+            secondaryColor: "#182338",
+            secondaryTextColor: "#e6edf7",
+            secondaryBorderColor: "#818cf8",
+            tertiaryColor: "#111827",
+            tertiaryTextColor: "#e6edf7",
+            tertiaryBorderColor: "#2d3e5e",
+            lineColor: "#9aa8c2",
+            textColor: "#e6edf7",
+            mainBkg: "#131c2e",
+            nodeBorder: "#38bdf8",
+            clusterBkg: "#111827",
+            clusterBorder: "#2d3e5e",
+            actorBkg: "#131c2e",
+            actorBorder: "#38bdf8",
+            actorTextColor: "#e6edf7",
+            actorLineColor: "#6e7e99",
+            signalColor: "#9aa8c2",
+            signalTextColor: "#e6edf7",
+            labelBoxBkgColor: "#111827",
+            labelBoxBorderColor: "#2d3e5e",
+            labelTextColor: "#e6edf7",
+            noteBkgColor: "#182338",
+            noteBorderColor: "#818cf8",
+            noteTextColor: "#e6edf7",
+            edgeLabelBackground: "#0d1320",
+          },
+    };
+  }
+
+  var mermaidRenderSeq = 0;
+  var mermaidRunToken = 0;
+
+  function renderMermaidDiagrams(theme) {
+    if (!window.mermaid || mermaidEntries.length === 0) return;
+    var runToken = ++mermaidRunToken;
+    var activeTheme = theme || document.documentElement.getAttribute("data-theme") || "dark";
+    window.mermaid.initialize(getMermaidConfig(activeTheme));
+
+    mermaidEntries.reduce(function (chain, entry, idx) {
+      return chain.then(function () {
+        if (runToken !== mermaidRunToken) return;
+        var renderId = "mermaid-svg-" + idx + "-" + (++mermaidRenderSeq);
+        return window.mermaid
+          .render(renderId, entry.source)
+          .then(function (result) {
+            if (runToken !== mermaidRunToken) return;
+            entry.wrapper.innerHTML = result.svg;
+            if (!entry.mounted && entry.original.parentNode) {
+              entry.original.parentNode.replaceChild(entry.wrapper, entry.original);
+              entry.mounted = true;
+            }
+          })
+          .catch(function (err) {
+            console.error("Mermaid render failed:", err);
+          });
+      });
+    }, Promise.resolve());
+  }
+
+  if (mermaidEntries.length > 0) {
+    var mermaidSources = [
+      "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js",
+      "https://unpkg.com/mermaid@11/dist/mermaid.min.js",
+    ];
+
+    function loadMermaidScript(index) {
+      if (index >= mermaidSources.length) return;
+      var script = document.createElement("script");
+      script.src = mermaidSources[index];
+      script.async = true;
+      script.onload = function () {
+        renderMermaidDiagrams();
+      };
+      script.onerror = function () {
+        loadMermaidScript(index + 1);
+      };
+      document.head.appendChild(script);
+    }
+
+    if (window.mermaid) {
+      renderMermaidDiagrams();
+    } else {
+      loadMermaidScript(0);
+    }
+
+    document.addEventListener("emperoar:theme-change", function (e) {
+      var nextTheme = e && e.detail ? e.detail.theme : undefined;
+      renderMermaidDiagrams(nextTheme);
+    });
+  }
+
+  // 7. Copy button for code blocks
   if (postContent) {
     var codeBlocks = postContent.querySelectorAll("pre");
     codeBlocks.forEach(function (pre) {
+      if (pre.closest(".language-mermaid") || pre.querySelector("code.language-mermaid")) {
+        return;
+      }
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "code-copy-btn";
