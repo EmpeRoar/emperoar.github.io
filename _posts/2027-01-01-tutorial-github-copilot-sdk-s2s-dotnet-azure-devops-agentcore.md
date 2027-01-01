@@ -1247,3 +1247,26 @@ Keeping **source control in Azure DevOps Repos**, **runtime compute on AWS Bedro
 - **AWS IAM** authenticates the container to Secrets Manager.
 - **GitHub App S2S (`ghs_` with `organization_copilot_requests: read` and `UseLoggedInUser = false`)** authenticates the .NET API to GitHub Copilot with zero repository access and zero human seats.
 - **Secrets Manager** lets you test on a 30-day personal GitHub Enterprise trial today and cut over to a corporate GitHub Enterprise organization tomorrow by swapping a single secret ARN.
+
+## Documentation & Sources
+
+### GitHub Copilot SDK, GitHub Apps & Enterprise
+- [GitHub Copilot SDK (`github/copilot-sdk`)](https://github.com/github/copilot-sdk) — Official repository covering SDK architecture, .NET usage, and server-to-server authentication flows (note: transitioning to Microsoft Copilot SDK / `Microsoft.Copilot.SDK`).
+- [Generating a JSON Web Token (JWT) for a GitHub App](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app) — RS256 JWT signing requirements and `iat` clock-skew guidance.
+- [Generating an Installation Access Token for a GitHub App](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app) — `POST /app/installations/{installation_id}/access_tokens` endpoint and 1-hour `ghs_` token expiration behavior.
+- [Setting Up a Trial of GitHub Enterprise Cloud](https://docs.github.com/en/enterprise-cloud@latest/admin/overview/setting-up-a-trial-of-github-enterprise-cloud) — 30-day free trial options (*Enterprise with personal accounts*), included quotas, and excluded features.
+- [About Enterprise Managed Users (EMU)](https://docs.github.com/en/enterprise-cloud@latest/admin/identity-and-access-management/using-enterprise-managed-users/about-enterprise-managed-users) — Corporate IdP-backed user provisioning and governance boundaries in GitHub Enterprise Cloud.
+- [Managing Policies and Features for GitHub Copilot in Your Enterprise](https://docs.github.com/en/enterprise-cloud@latest/copilot/managing-policies-and-features/managing-policies-and-features-for-github-copilot-in-your-enterprise) — Enterprise AI Controls, model allowlists, and organization-level policy delegation.
+
+### Amazon Bedrock AgentCore, ECR & AWS Security
+- [What Is Amazon Bedrock AgentCore?](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) — Official Amazon Bedrock AgentCore developer guide.
+- [Amazon Bedrock AgentCore Runtime HTTP Protocol Contract](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html) — Required port `8080`, `GET /ping` (`Healthy` / `HealthyBusy`), `POST /invocations`, and ARM64 container contract.
+- [Security in Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security.html) — Execution role least privilege, VPC mode, inbound authorizers, Secrets Manager usage, and KMS log encryption.
+- [Amazon Bedrock AgentCore Endpoints and Quotas](https://docs.aws.amazon.com/general/latest/gr/bedrock_agentcore.html) — Control-plane (`bedrock-agentcore-control`) and data-plane (`bedrock-agentcore`) service endpoints.
+- [The Confused Deputy Problem (AWS IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html) — Protecting IAM trust policies with `aws:SourceAccount` and `aws:SourceArn`.
+- [Cross-Service Confused Deputy Prevention (Amazon ECR)](https://docs.aws.amazon.com/AmazonECR/latest/userguide/cross-service-confused-deputy.html) — Securing Amazon ECR container workflows.
+
+### .NET & Azure DevOps
+- [Safe Storage of App Secrets in Development in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets) — Using `dotnet user-secrets` during local development so keys stay out of source control.
+- [Use Azure Pipelines to Build and Push Container Images](https://learn.microsoft.com/en-us/azure/devops/pipelines/ecosystems/containers/build-image) — Container CI/CD workflows from Azure DevOps Repos.
+- [Secrets in Azure Pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/security/secrets) — Managing service connections and credentials safely in Azure Pipelines.
