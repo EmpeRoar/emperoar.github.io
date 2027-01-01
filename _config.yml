@@ -54,6 +54,9 @@ sass:
 
 # Exclude from processing
 exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - GEMINI.md
   - Gemfile
   - Gemfile.lock
   - README.md
